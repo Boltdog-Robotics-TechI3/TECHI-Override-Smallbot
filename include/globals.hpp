@@ -33,4 +33,4 @@ inline pros::MotorGroup elevator_mg({6, 7});
 
 // Wrist
 inline pros::Motor wristLeft(15);
-inline pros::Motor wristRight(14);
+inline pros::Motor wristRight(-14);

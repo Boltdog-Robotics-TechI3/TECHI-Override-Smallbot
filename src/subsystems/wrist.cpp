@@ -16,7 +16,7 @@ pros::Task wristStateMachine = pros::Task([]() {
         {
             case WR_IDLE:
                 //Angle wrist straight down 
-                setPitch(wristIdle);
+                // setPitch(wristIdle);
                 break;
             case WR_HANDOFF:
                 //Angle at downward angle needed for handoff. if grab piece, go to stowed, else go to idle
@@ -79,17 +79,17 @@ void wristInit() { wristState = WristState::WR_IDLE; }
 
 void wristPeriodic() {
     if(controller.get_digital_new_press(DIGITAL_R1)){
-        setPitch(180);
+        setPitch(180.0);
     }
     if(controller.get_digital_new_press(DIGITAL_R2)){
-        setPitch(90);
+        setPitch(90.0);
     }
     if(controller.get_digital_new_press(DIGITAL_L1)){
-        setRoll(90);
+        setRoll(90.0);
     }
 
     if(controller.get_digital_new_press(DIGITAL_L2)){
-        setRoll(-90);
+        setRoll(-90.0);
     }
 
     
@@ -116,16 +116,16 @@ WristState getWristState() { return wristState; }
 
 //0 degree angle is towards robot
 void setPitch(double pitch) {
-    wristPitch = pitch;
+    wristPitch = pitch * 2;
 
-    leftSetpoint = (pitch + (wristRoll / 2.0)) / wristGearRatio;
-    rightSetpoint = (pitch - (wristRoll / 2.0)) / wristGearRatio;
+    leftSetpoint = (pitch * 2 + (wristRoll)) / wristGearRatio;
+    rightSetpoint = (pitch * 2 - (wristRoll)) / wristGearRatio;
 
 }
 
 void setRoll(double roll) {
     wristRoll = roll;
 
-    leftSetpoint = (wristPitch + (roll / 2.0)) / wristGearRatio;
-    rightSetpoint = (wristPitch - (roll / 2.0)) / wristGearRatio;
+    leftSetpoint = (wristPitch + (roll)) / wristGearRatio;
+    rightSetpoint = (wristPitch - (roll)) / wristGearRatio;
 }
