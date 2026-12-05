@@ -75,7 +75,7 @@ void opcontrol(void);
 /**
  * You can add C++-only headers here
  */
-//#include <iostream>
+#include <iostream>
 #include "lib/api.hpp"
 #include "globals.hpp"
 #include "subsystems/intake.hpp"

@@ -65,9 +65,18 @@ void opcontrol() {
 
 		chassis.fieldCentricDrive(leftX, leftY, rightX);
 
-		intakePeriodic();
+		//intakePeriodic();
 		elevatorPeriodic();
-		wristPeriodic();
+		//wristPeriodic();
+
+		/*if (controller.get_digital(DIGITAL_R2)){
+			elevator_mg.move(40);
+		}
+
+		else if(controller.get_digital(DIGITAL_R1)) {
+			elevator_mg.move(-40);
+		}
+		else {elevator_mg.move(0);}*/
 
 		pros::delay(20);                               // Run for 20 ms then update
 	}

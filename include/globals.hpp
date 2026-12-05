@@ -29,7 +29,7 @@ inline pros::Motor intake(5);
 inline pros::adi::Pneumatics intakeLift('A', false);
 
 // Elevator
-inline pros::MotorGroup elevator_mg({6, 7});
+inline pros::MotorGroup elevator_mg({-18, 17});
 
 // Wrist
 inline pros::Motor wristLeft(15);
