@@ -51,15 +51,13 @@ void elevatorPeriodic()
 
     targetHeight = scoringElevatorHeight;
 
-    //targetHeight read only
-    //Does this comparison have an error range?                     <<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<<
     double position = elevator_mg.get_position();
+    
+    int rate = std::clamp(int(elevatorPID.calculate(position, targetHeight)), -127, 127) + 10;
 
-    int rats = std::clamp(int(elevatorPID.calculate(position, targetHeight)), -127, 127) + 10;
-
-    std::cout << scoringElevatorHeight << "   " << targetHeight << "   " << position << "   " << rats << std::endl;
-
-    if (position != targetHeight) { elevator_mg.move(rats); }
+    std::cout << scoringElevatorHeight << "   " << targetHeight << "   " << position << "   " << rate << std::endl;
+    
+    if (position != targetHeight) { elevator_mg.move(rate); }
 }
 
 void setElevatorState(ElevatorState state) { elevatorState = state; }
