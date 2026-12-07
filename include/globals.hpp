@@ -15,9 +15,13 @@ inline pros::MotorGroup backRightDrive({20, -19});
 
 inline XDrivetrain drivetrain(&frontLeftDrive, &frontRightDrive, &backLeftDrive, &backRightDrive, wheelDiameter, trackWidth, gearRatio);
 
-inline pros::IMU imu(8);
+inline pros::IMU imu(14);
 
-inline OdomSensors odometry(&imu);
+inline TrackingWheel leftTrackingWheel (13,1,1,WheelPosition::VERTICAL); // need to fix and change
+
+inline TrackingWheel rightTrackingWheel (18,1,1,WheelPosition::VERTICAL); // need to fix and change
+
+inline OdomSensors odometry(&leftTrackingWheel, &rightTrackingWheel,&imu);
 
 inline PIDController Lateral(6, 0.015, 5);
 inline PIDController Turn(70, .2, 0);
