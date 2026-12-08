@@ -152,6 +152,8 @@ void Chassis::trackPosition() {
     // Get current position
     std::array<double, 3> currentPose = odometry->getReadings();
 
+    // std::cout << "Current Pose: X: " << currentPose[0] << ", Y: " << currentPose[1] << ", Theta: " << currentPose[2] << std::endl;
+
     double currentVertical = currentPose[0];
     double currentHorizontal = currentPose[1];
 
@@ -170,7 +172,7 @@ void Chassis::trackPosition() {
     Pose formerPosition = getPose();
 
     // Calculate the change in orientation
-    double delTheta = -1 * odometry->getRotationRadians() - formerPosition.getTheta();
+    double delTheta = (-1 * odometry->getRotationRadians() - formerPosition.getTheta()) - M_PI_4;
     
     // Calculate local displacement vector
     double deltaDl[2]; 
@@ -187,7 +189,7 @@ void Chassis::trackPosition() {
     double thetaM = formerPosition.getTheta() + (delTheta / 2);
 
     // Rotate local displacement to global frame
-    deltaD = deltaD.rotate(-1*thetaM);
+    deltaD = deltaD.rotate(-1*thetaM + M_PI_4);
 
     // Update the position
     setPose(formerPosition.getX() + deltaD.getX(), formerPosition.getY() + deltaD.getY(), -1 * odometry->getRotationRadians());

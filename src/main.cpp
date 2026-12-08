@@ -7,6 +7,7 @@
  * to keep execution time for this mode under a few seconds.
  */
 void initialize() {
+	chassis.reset();
 	initializeScreen();
 }
 
@@ -58,6 +59,7 @@ void opcontrol() {
 	int leftX;
 	int leftY;
 	int rightX;
+	chassis.startTracking();
 	while (true) {
 		leftX = controller.get_analog(ANALOG_LEFT_X);
 		leftY = controller.get_analog(ANALOG_LEFT_Y);
@@ -65,8 +67,10 @@ void opcontrol() {
 
 		chassis.fieldCentricDrive(leftX, leftY, rightX);
 
+		controller.set_text(0, 0, chassis.getPose().to_string());
+		// controller.set_text(0, 0, "V: " + std::to_string(verticalTrackingWheel.getDistance()) + " H: " + std::to_string(horizontalTrackingWheel.getDistance()));
 		//intakePeriodic();
-		elevatorPeriodic();
+		// elevatorPeriodic();
 		//wristPeriodic();
 
 		/*if (controller.get_digital(DIGITAL_R2)){
