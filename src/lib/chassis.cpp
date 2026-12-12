@@ -172,7 +172,7 @@ void Chassis::trackPosition() {
     Pose formerPosition = getPose();
 
     // Calculate the change in orientation
-    double delTheta = (-1 * odometry->getRotationRadians() - formerPosition.getTheta()) - M_PI_4;
+    double delTheta = -1 * odometry->getRotationRadians() - formerPosition.getTheta();
     
     // Calculate local displacement vector
     double deltaDl[2]; 

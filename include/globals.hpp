@@ -17,7 +17,7 @@ inline XDrivetrain drivetrain(&frontLeftDrive, &frontRightDrive, &backLeftDrive,
 
 inline pros::IMU imu(14);
 
-inline TrackingWheel horizontalTrackingWheel(-13, 2.08, -3.336, WheelPosition::HORIZONTAL); // need to fix and change
+inline TrackingWheel horizontalTrackingWheel(13, 2.08, -3.336, WheelPosition::HORIZONTAL); // need to fix and change
 
 inline TrackingWheel verticalTrackingWheel(18, 2.08, -3.356, WheelPosition::VERTICAL); // need to fix and change
 
