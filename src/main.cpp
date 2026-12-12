@@ -43,7 +43,13 @@ void competition_initialize() {}
 void autonomous() {
 	chassis.startTracking();
 	chassis.setPose(0, 0, 0);
-	chassis.moveToPose({.targetPose={0, 30, 0}, .timeout=5000, .maxMoveSpeed = 127});
+	
+	chassis.moveToPose({.targetPose={0, 30, 0}, .timeout=5000, .maxMoveSpeed = 50});
+	//Moves forward and then barrels back till timeout. Speed does not affect
+	chassis.moveToPose({.targetPose={0, -15, M_PI/2}, .timeout=5000, .maxMoveSpeed = 50});
+
+	// chassis.moveToPose({.targetPose={0, -30, 0}, .timeout=5000, .maxMoveSpeed = 127});
+	// chassis.moveToPose({.targetPose={-35, 0, 0}, .timeout=5000, .maxMoveSpeed = 127});
 }
 
 /**
