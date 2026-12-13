@@ -1,4 +1,5 @@
 #include "main.h"
+#include <cmath>
 
 /**
  * Runs initialization code. This occurs as soon as the program is started.
@@ -44,10 +45,16 @@ void autonomous() {
 	chassis.startTracking();
 	chassis.setPose(0, 0, 0);
 	
-	chassis.moveToPose({.targetPose={0, 30, 0}, .timeout=5000, .maxMoveSpeed = 50});
+	
+	chassis.moveToPose({.targetPose={0, 30, 0}, .timeout=5000, .maxMoveSpeed = 80});
+	controller.set_text(0, 0, chassis.getPose().to_string());
 	//Moves forward and then barrels back till timeout. Speed does not affect
-	chassis.moveToPose({.targetPose={0, -15, M_PI/2}, .timeout=5000, .maxMoveSpeed = 50});
-
+	chassis.moveToPose({.targetPose={0, 0, 0}, .timeout=5000, .maxMoveSpeed = 80});
+	//controller.set_text(0, 0, chassis.getPose().to_string());
+	//chassis.turnToAngle({.targetAngle=180, .timeout=5000});
+	chassis.turnToAngle({.targetAngle=180, .timeout=5000, .maxTurnSpeed=127});
+	chassis.moveToPose({.targetPose={0, 30, 0}, .timeout=5000000, .maxMoveSpeed = 127, .maxTurnSpeed = 127});
+	controller.set_text(0, 0, chassis.getPose().to_string());
 	// chassis.moveToPose({.targetPose={0, -30, 0}, .timeout=5000, .maxMoveSpeed = 127});
 	// chassis.moveToPose({.targetPose={-35, 0, 0}, .timeout=5000, .maxMoveSpeed = 127});
 }

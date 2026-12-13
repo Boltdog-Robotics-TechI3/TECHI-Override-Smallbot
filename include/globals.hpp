@@ -23,8 +23,8 @@ inline TrackingWheel verticalTrackingWheel(18, 2.08, -3.356, WheelPosition::VERT
 
 inline OdomSensors odometry(&verticalTrackingWheel, &horizontalTrackingWheel,&imu);
 
-inline PIDController Lateral(6, 0.015, 5);
-inline PIDController Turn(70, .2, 0);
+inline PIDController Lateral(10, 0.00015, 0);
+inline PIDController Turn(120, 0, 0);
 
 inline XChassis chassis(&drivetrain, &odometry, &Lateral, &Turn);
 
