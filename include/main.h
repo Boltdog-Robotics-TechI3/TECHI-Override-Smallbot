@@ -82,6 +82,7 @@ void opcontrol(void);
 #include "subsystems/elevator.hpp"
 #include "subsystems/wrist.hpp"
 #include "screen.h"
+#include "autos.hpp"
 #endif
 
 #endif  // _PROS_MAIN_H_

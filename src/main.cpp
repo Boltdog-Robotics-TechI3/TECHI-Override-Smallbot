@@ -42,48 +42,7 @@ void competition_initialize() {}
  * from where it left off.
  */
 void autonomous() {
-	chassis.setPose(-5, 65, 0);
-	chassis.startTracking();
-
-	//going to first stack
-	chassis.moveToPose({.targetPose={-24, 60, 0}, .timeout=500, .maxMoveSpeed = 50});
-	chassis.moveToPose({.targetPose={-24, 55, 0}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// add getting piece
-
-	//going to wall stack 1
-	chassis.moveToPose({.targetPose={-24, 63, 0}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// back to og stack
-	chassis.moveToPose({.targetPose={-34, 52, 90}, .timeout=2000, .maxMoveSpeed = 50});
-	chassis.moveToPose({.targetPose={-31, 48, 90}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// to stack behind
-	chassis.moveToPose({.targetPose={-40, 48, 90}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// back to og stack
-	chassis.moveToPose({.targetPose={-33, 34, 180}, .timeout=2000, .maxMoveSpeed = 50});
-	chassis.moveToPose({.targetPose={-24, 40, 180}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// to stack behind
-	chassis.moveToPose({.targetPose={-24, 30, 180}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// back to og stack
-	chassis.moveToPose({.targetPose={-24, 40, 180}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// to ground pin
-	chassis.moveToPose({.targetPose={10, 24, -90}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// to second stack
-	chassis.moveToPose({.targetPose={9, 44, 90}, .timeout=1000, .maxMoveSpeed = 50, .maxTurnSpeed=80});
-	chassis.moveToPose({.targetPose={14, 47, 90}, .timeout=5000, .maxMoveSpeed = 50});
-
-	// to wall stack
-	chassis.moveToPose({.targetPose={12, 51, 0}, .timeout=2000, .maxMoveSpeed = 50, .maxTurnSpeed=60});
-	chassis.moveToPose({.targetPose={24, 60, 0}, .timeout=5000, .maxMoveSpeed = 50});
-
-
-
+	matchLoadCyclesAuton();
 }
 
 /**
@@ -103,13 +62,14 @@ void opcontrol() {
 	int leftX;
 	int leftY;
 	int rightX;
-	//chassis.startTracking();
+	chassis.setPose(-65, -5, 90);
+	chassis.startTracking();
 	while (true) {
 		if (controller.get_digital_new_press(DIGITAL_A))
 		{
 			autonomous();
 		}
-		if (controller.get_digital_new_press(DIGITAL_B))
+		if (controller.get_digital_new_press(DIGITAL_LEFT))
 		{
 			imu.tare();
 		}

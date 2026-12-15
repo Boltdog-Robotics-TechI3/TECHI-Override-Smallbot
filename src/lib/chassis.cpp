@@ -115,25 +115,35 @@ Pose Chassis::getPose() const {
 }
 
 /**
- * @brief Set the robot's current pose (position and orientation).
+ * @brief Set the robot's current pose (position and orientation (in radians)).
  * @param newPose The new pose to set.
  */
 void Chassis::setPose(const Pose& newPose) { 
-    *pose = newPose; 
-    odometry->imu->set_rotation((newPose.getTheta() * (180 / M_PI)) * -1);
+    if (chassis_pose_mutex->take()) {
+        *pose = newPose; 
+        odometry->imu->set_rotation((newPose.getTheta() * (180 / M_PI)) * -1);
+        odometry->verticalWheel->reset();
+        odometry->horizontalWheel->reset();
+        chassis_pose_mutex->give();
+    }
 }
 
 /**
  * @brief Set the robot's current pose (position and orientation) using individual values.
  * @param x The new x-coordinate.
  * @param y The new y-coordinate.
- * @param theta The new orientation (in radians).
+ * @param theta The new orientation (in degrees).
  */
 void Chassis::setPose(double x, double y, double theta) {
-    pose->setX(x);
-    pose->setY(y);
-    pose->setTheta(theta);
-    odometry->imu->set_rotation((theta * (180 / M_PI)) * -1);
+    if (chassis_pose_mutex->take()) {
+        pose->setX(x);
+        pose->setY(y);
+        pose->setTheta(theta * (M_PI / 180));
+        odometry->imu->set_rotation(theta * -1);
+        odometry->verticalWheel->reset();
+        odometry->horizontalWheel->reset();
+        chassis_pose_mutex->give();
+    }
 }
 
 /**
@@ -149,6 +159,10 @@ void Chassis::setBrakeMode(pros::motor_brake_mode_e_t mode) {
 //https://thepilons.ca/wp-content/uploads/2018/10/Tracking.pdf
 #warning TODO: Make tracking work with different odometry setups
 void Chassis::trackPosition() {
+
+    // Lock the pose mutex for the duration of this cycle.
+    chassis_pose_mutex->take();
+
     // Get current position
     std::array<double, 3> currentPose = odometry->getReadings();
 
@@ -192,5 +206,10 @@ void Chassis::trackPosition() {
     deltaD = deltaD.rotate(-1*thetaM + M_PI_4);
 
     // Update the position
-    setPose(formerPosition.getX() + deltaD.getX(), formerPosition.getY() + deltaD.getY(), -1 * odometry->getRotationRadians());
+    pose->setX(formerPosition.getX() + deltaD.getX());
+    pose->setY(formerPosition.getY() + deltaD.getY());
+    pose->setTheta(-1 * odometry->getRotationRadians());
+
+    // Release the pose mutex
+    chassis_pose_mutex->give();
 }

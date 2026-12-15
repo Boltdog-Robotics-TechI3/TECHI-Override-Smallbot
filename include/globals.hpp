@@ -17,14 +17,14 @@ inline XDrivetrain drivetrain(&frontLeftDrive, &frontRightDrive, &backLeftDrive,
 
 inline pros::IMU imu(14);
 
-inline TrackingWheel horizontalTrackingWheel(13, 2.08, -3.336, WheelPosition::HORIZONTAL); // need to fix and change
+inline TrackingWheel horizontalTrackingWheel(13, 2.08, -3.25, WheelPosition::HORIZONTAL); // need to fix and change
 
-inline TrackingWheel verticalTrackingWheel(18, 2.08, -3.356, WheelPosition::VERTICAL); // need to fix and change
+inline TrackingWheel verticalTrackingWheel(18, 2.08, -3.25, WheelPosition::VERTICAL); // need to fix and change
 
 inline OdomSensors odometry(&verticalTrackingWheel, &horizontalTrackingWheel,&imu);
 
-inline PIDController Lateral(10, 0.00015, 0);
-inline PIDController Turn(100, 0, 0);
+inline PIDController Lateral(6, 0.00015, 0);
+inline PIDController Turn(70, 0, 0);
 
 inline XChassis chassis(&drivetrain, &odometry, &Lateral, &Turn);
 

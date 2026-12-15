@@ -23,6 +23,8 @@ class Chassis {
 
         Timer *enableTurningTimer;
 
+        pros::RecursiveMutex *chassis_pose_mutex;
+
         bool tracking = false;
 
         /**
@@ -77,7 +79,7 @@ class Chassis {
          * @param turnPID Pointer to the turn PID controller, used for rotation.
          */
         Chassis(Drivetrain *drivetrain, OdomSensors *odometry, PIDController *movePID, PIDController *turnPID)
-        : drivetrain(drivetrain), odometry(odometry), movePID(movePID), turnPID(turnPID), pose(new Pose()) {}
+        : drivetrain(drivetrain), odometry(odometry), movePID(movePID), turnPID(turnPID), pose(new Pose()), chassis_pose_mutex(new pros::RecursiveMutex) {}
 
         /**
          * @brief Construct a new Chassis object with a drivetrain and odometry. 
@@ -86,7 +88,7 @@ class Chassis {
          * @param odometry Pointer to the odometry.
          */
         Chassis(Drivetrain *drivetrain, OdomSensors *odometry)
-        : drivetrain(drivetrain), odometry(odometry), movePID(nullptr), turnPID(nullptr), pose(new Pose()) {}
+        : drivetrain(drivetrain), odometry(odometry), movePID(nullptr), turnPID(nullptr), pose(new Pose()), chassis_pose_mutex(new pros::RecursiveMutex) {}
 
         /**
          * @brief Construct a new Chassis object with a drivetrain and PID controllers. 
@@ -96,7 +98,7 @@ class Chassis {
          * @param turnPID Pointer to the turn PID controller, used for rotation.
          */
         Chassis(Drivetrain *drivetrain, PIDController *movePID, PIDController *turnPID) 
-        : drivetrain(drivetrain), odometry(nullptr), movePID(movePID), turnPID(turnPID) {}
+        : drivetrain(drivetrain), odometry(nullptr), movePID(movePID), turnPID(turnPID), pose(new Pose()), chassis_pose_mutex(new pros::RecursiveMutex) {}
 
         /**
          * @brief Construct a new Chassis object with only a drivetrain. 
@@ -104,7 +106,7 @@ class Chassis {
          * @param drivetrain Pointer to the drivetrain.
          */
         Chassis(Drivetrain *drivetrain) 
-        : drivetrain(drivetrain), odometry(nullptr), movePID(nullptr), turnPID(nullptr) {}
+        : drivetrain(drivetrain), odometry(nullptr), movePID(nullptr), turnPID(nullptr), pose(new Pose()), chassis_pose_mutex(new pros::RecursiveMutex) {}
  
         /**
          * @brief Sets the input scaling method. The input scaling affects how joystick inputs are translated to motor speeds.
@@ -184,8 +186,8 @@ class Chassis {
             int largeErrorTimeout = 1000;
             int maxMoveSpeed = 50;
             int maxMoveAccel = 0;
-            float smallMoveErrorRange = 1.5;
-            float largeMoveErrorRange = 2.5;
+            float smallMoveErrorRange = 1;
+            float largeMoveErrorRange = 2;
             int maxTurnSpeed = 30;
             int maxTurnAccel = 0;
             float smallTurnErrorRange = 1;
